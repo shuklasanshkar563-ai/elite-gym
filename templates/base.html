@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Elite Gym{% endblock %}</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+
+
+<style>
+/* ================= CINEMATIC BACKGROUND ================= */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background: #0a0a0a;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Hamburger */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  z-index: 2000;
+  transition: all 0.4s ease;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 3px;
+  background: #fff;
+  border-radius: 5px;
+  transition: all 0.4s ease;
+}
+
+/* Hamburger X animation */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Navbar links */
+.navbar nav {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover {
+  color: #ff2d2d;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .menu-toggle {
+    display: flex;
+  }
+
+  .navbar nav {
+    position: fixed;
+    top: 65px;
+    right: -100%; /* hidden by default */
+    flex-direction: column;
+    background: rgba(0,0,0,0.95);
+    width: 200px;
+    padding: 20px;
+    gap: 15px;
+    transition: right 0.4s ease;
+    height: calc(100% - 65px);
+  }
+
+  .navbar nav.active {
+    right: 0; /* slide-in */
+  }
+}
+.owner-hero {
+  min-height: 100vh;   /* 🔥 FIX */
+  padding: 140px 8% 120px;
+  background: linear-gradient(135deg, rgba(5,5,5,0.95), rgba(25,25,25,0.9));
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader"></div>
+
+<!-- Background Canvas -->
+<canvas id="bg-canvas"></canvas>
+
+<header class="navbar">
+  <div class="logo">ELITE<span>GYM</span></div>
+
+  <!-- Hamburger -->
+  <div class="menu-toggle" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav id="nav-menu">
+    <a href="/">Home</a>
+    <a href="/programs">Programs</a>
+    <a href="/trainers">trainers</a>
+    <a href="/contact">Join</a>
+     <a href="/about">About</a>
+  </nav>
+</header>
+
+<!-- Page Content -->
+{% block content %}{% endblock %}
+
+
+
+<!-- ================= JS ================= -->
+<script>
+// Hamburger toggle
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active'); // animate X
+  navMenu.classList.toggle('active');   // slide menu
+});
+
+// ================= LIGHTNING + SMOKE + GLOW =================
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+let width = canvas.width = window.innerWidth;
+let height = canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+});
+
+// Glow particles
+class Particle {
+    constructor(){ this.reset(); }
+    reset(){
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.radius = Math.random() * 2 + 1;
+        this.opacity = Math.random() * 0.3 + 0.1;
+        this.speedX = (Math.random()-0.5)*0.3;
+        this.speedY = (Math.random()-0.5)*0.3;
+        this.color = `rgba(245,90,40,${this.opacity})`;
+    }
+    draw(){
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.radius,0,Math.PI*2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'orange';
+        ctx.fill();
+    }
+    update(){
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if(this.x<0||this.x>width||this.y<0||this.y>height){ this.reset(); }
+    }
+}
+
+// Smoke
+class Smoke {
+    constructor(){ this.reset(); }
+    reset(){
+        this.x = Math.random()*width;
+        this.y = Math.random()*height;
+        this.radius = Math.random()*150+50;
+        this.speed = Math.random()*0.2+0.05;
+        this.opacity = Math.random()*0.05 + 0.02;
+    }
+    draw(){
+        const g = ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,this.radius);
+        g.addColorStop(0, `rgba(255,255,255,${this.opacity})`);
+        g.addColorStop(1,'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0,0,width,height);
+    }
+    update(){
+        this.y -= this.speed;
+        if(this.y < -this.radius) this.y = height + this.radius;
+    }
+}
+
+const particles = [];
+for(let i=0;i<80;i++) particles.push(new Particle());
+const smoke = [];
+for(let i=0;i<15;i++) smoke.push(new Smoke());
+
+let lightningTimer = 0;
+function drawLightning(){
+    if(Math.random()<0.005 && lightningTimer<=0) lightningTimer=8;
+    if(lightningTimer>0){
+        ctx.fillStyle='rgba(255,255,255,0.15)';
+        ctx.fillRect(0,0,width,height);
+        lightningTimer--;
+    }
+}
+
+function animate(){
+    ctx.fillStyle='#0a0a0a';
+    ctx.fillRect(0,0,width,height);
+    smoke.forEach(s=>{ s.update(); s.draw(); });
+    particles.forEach(p=>{ p.update(); p.draw(); });
+    drawLightning();
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <h3>SS WEB STUDIO</h3>
+<p>Crafting modern, high-performance websites that elevate your brand.</p>
+
+    </div>
+
+    <div class="footer-links">
+  <!-- Navigation Links -->
+  
+  
+
+  <!-- Social Handles -->
+  <a href="https://www.instagram.com/ss.web.studio05._?igsh=OTk0ZzIxa200aTNu" target="_blank">
+    <i class="fab fa-instagram"></i> Instagram
+  </a>
+  <a href="" target="_blank">
+    <i class="fab fa-facebook-f"></i> Facebook
+  </a>
+  
+  </a>
+  <a href="sswebstudio05.com" target="_blank">
+    <i class="fas fa-envelope"></i> Email
+  </a>
+  <style>
+    .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-links a:hover {
+  color: #ff2d2d;
+}
+
+/* Font Awesome icons size */
+.footer-links i {
+  font-size: 1rem;
+}
+
+  </style>
+</div>
+
+
+    <div class="footer-bottom">
+      © 2026 SS WEB STUDIO. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+<style>
+  /* ================= FOOTER ================= */
+.site-footer {
+  position: relative;
+  background: #000000;
+  color: #aaa;
+  padding: 60px 8% 30px;
+  z-index: 5;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+}
+
+.footer-left h3 {
+  color: #fff;
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.footer-left p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+
+.footer-links a {
+  color: #aaa;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #ff2d2d;
+}
+
+.footer-bottom {
+  grid-column: 1 / -1;
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #666;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-links {
+    justify-content: center;
+  }
+}
+/* ================= FOOTER FIX ================= */
+
+/* Footer ko hero effects se isolate karo */
+footer {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  position: relative;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* Agar footer ke andar container hai */
+footer .container,
+footer .footer-container {
+  max-width: 1200px;
+  margin: auto;
+  text-align: left;
+}
+
+/* Footer ko grid / center inheritance se bachao */
+footer * {
+  transform: none;
+}
+
+
+</style>
+

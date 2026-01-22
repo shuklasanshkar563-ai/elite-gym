@@ -1,0 +1,840 @@
+{% extends "base.html" %}
+{% block title %}Programs | Elite Gym{% endblock %}
+
+{% block content %}
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <div class="logo"></div>
+
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/programs">Programs</a>
+    <a href="/trainers">Join Now</a>
+    <a href="/contact">Contact</a>
+     <a href="/about">About</a>
+  </div>
+
+  <!-- <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div> -->
+</nav>
+
+<style>
+/* ================= NAVBAR STYLES ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  z-index: 1000; /* must be above chat box */
+}
+
+.navbar .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar .nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar .nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+  color: #ff2d2d;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* HAMBURGER ANIMATION */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar .nav-links {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    width: 200px;
+    padding: 20px;
+    display: none;
+  }
+
+  .navbar .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+/* ================= PROGRAMS SECTION ================= */
+.programs-section {
+  padding: 120px 20px;
+  background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(25,25,25,0.9));
+  text-align: center;
+  position: relative;
+}
+
+.premium-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, #ff2d2d, #ffd700);
+  color: #000;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  max-width: 700px;
+  margin: 0 auto 60px;
+  color: #aaa;
+}
+
+/* GRID */
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 35px;
+}
+
+/* CARD */
+.program-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 40px 25px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+  transition: all 0.5s ease;
+  transform: translateY(40px);
+  opacity: 0;
+}
+
+.program-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 35px 80px rgba(255,45,45,0.4);
+  border-color: #ff2d2d;
+}
+
+.program-card .icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.program-card h3 {
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.program-card p {
+  color: #ccc;
+  line-height: 1.7;
+}
+
+/* SHOW ANIMATION */
+.program-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= STATS ================= */
+.stats-section {
+  background: #0b0b0b;
+  padding: 80px 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.stat-box h3 {
+  font-size: 2.8rem;
+  color: #ff2d2d;
+}
+
+.stat-box p {
+  color: #aaa;
+}
+
+/* ================= CTA ================= */
+.cta-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, #ff2d2d, #000);
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 2.8rem;
+  color: #fff;
+}
+
+.cta-section p {
+  color: #eee;
+  margin: 15px 0 30px;
+}
+
+.cta-btn {
+  padding: 14px 40px;
+  background: #000;
+  color: #fff;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.4s;
+}
+
+.cta-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+</style>
+
+<script>
+/* ================= NAVBAR TOGGLE ================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.querySelector(".hamburger");
+  const navMenu = document.querySelector(".nav-links");
+
+  menuBtn.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+    menuBtn.classList.toggle("open");
+  });
+});
+</script>
+<section class="programs-section">
+  <div class="container">
+    <span class="premium-badge">Elite Gym • Premium Training</span>
+    <h2 class="section-title">Our Signature Programs</h2>
+    <p class="section-subtitle">
+      Scientifically designed programs crafted for strength, aesthetics, and performance.
+    </p>
+
+    <div class="program-grid">
+      <div class="program-card">
+        <div class="icon">🏋️</div>
+        <h3>Strength Training</h3>
+        <p>Progressive overload programs to build muscle, power, and elite-level strength.</p>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">🔥</div>
+        <h3>Fat Loss Program</h3>
+        <p>Advanced HIIT, metabolic conditioning, and diet guidance for rapid fat loss.</p>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">🤸</div>
+        <h3>Functional Training</h3>
+        <p>Improve balance, agility, mobility, and real-life strength movement patterns.</p>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">🧘</div>
+        <h3>Yoga & Recovery</h3>
+        <p>Luxury recovery sessions focused on flexibility, posture, and injury prevention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+const cards = document.querySelectorAll('.program-card');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{ threshold: 0.25 });
+
+cards.forEach(card => observer.observe(card));
+</script>
+<!-- ================= SUPPLEMENTS SECTION ================= -->
+<section class="supplements-section reveal">
+  <div class="container">
+    <h2 class="section-title">Our Premium Supplements</h2>
+    <p class="section-subtitle">
+      Scientifically formulated supplements to enhance your performance and recovery.
+    </p>
+
+    <div class="supplement-grid">
+      <div class="supplement-card">
+        <h3>Whey Protein</h3>
+        <p class="price">₹2,499 / 2kg</p>
+        <ul>
+          <li>Build lean muscle mass</li>
+          <li>Fast absorption post-workout</li>
+          <li>Rich in essential amino acids</li>
+        </ul>
+        <a href="/contact" class="btn outline supplement-btn">Contact to Buy</a>
+      </div>
+
+      <div class="supplement-card">
+        <h3>Creatine Monohydrate</h3>
+        <p class="price">₹1,299 / 500g</p>
+        <ul>
+          <li>Boost strength & endurance</li>
+          <li>Supports high-intensity training</li>
+          <li>Enhances muscle recovery</li>
+        </ul>
+        <a href="/contact" class="btn outline supplement-btn">Contact to Buy</a>
+      </div>
+
+      <div class="supplement-card">
+        <h3>Pre-Workout</h3>
+        <p class="price">₹1,799 / 400g</p>
+        <ul>
+          <li>Increase focus & energy</li>
+          <li>Improves stamina during workouts</li>
+          <li>Delays fatigue</li>
+        </ul>
+        <a href="/contact" class="btn outline supplement-btn">Contact to Buy</a>
+      </div>
+
+      <div class="supplement-card">
+        <h3>Multivitamins</h3>
+        <p class="price">₹999 / 60 capsules</p>
+        <ul>
+          <li>Supports immunity & overall health</li>
+          <li>Essential vitamins & minerals</li>
+          <li>Daily energy support</li>
+        </ul>
+        <a href="/contact" class="btn outline supplement-btn">Contact to Buy</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPLEMENTS & GYM CSS ================= -->
+<style>
+/* ================= SUPPLEMENTS ================= */
+.supplements-section {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, rgba(10,10,10,0.95), rgba(25,25,25,0.9));
+  text-align: center;
+}
+
+.supplement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.supplement-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 30px 20px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  transition: all 0.4s ease;
+}
+
+.supplement-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: #ff2d2d;
+}
+
+.supplement-card .price {
+  font-weight: 700;
+  color: #ff2d2d;
+  margin: 10px 0;
+}
+
+.supplement-card ul {
+  list-style: disc;
+  padding-left: 20px;
+  text-align: left;
+  color: #ccc;
+}
+
+/* ================= GYM & EQUIPMENT ================= */
+.gym-section {
+  padding: 100px 20px;
+  background: #0b0b0b;
+  text-align: center;
+}
+
+.gym-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.gym-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  transition: all 0.4s ease;
+}
+
+.gym-card img {
+  width: 100%;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  max-height: 180px;
+  object-fit: cover;
+}
+
+.gym-card h3 {
+  color: #ff2d2d;
+  margin: 15px 0 8px;
+}
+
+.gym-card p {
+  color: #ccc;
+  padding: 0 15px 20px;
+  font-size: 0.95rem;
+}
+
+.gym-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: #ff2d2d;
+}
+</style>
+
+<style>
+/* ================= SUPPLEMENT BUTTON ================= */
+.supplement-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 24px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  color: #ff2d2d;
+  border: 2px solid #ff2d2d;
+  transition: all 0.35s ease;
+}
+
+.supplement-btn:hover {
+  color: #fff;
+  background: #ff2d2d;
+  box-shadow: 0 12px 30px rgba(255,45,45,0.4);
+  transform: translateY(-3px);
+}
+
+.supplement-btn:active {
+  transform: scale(0.96);
+}
+
+</style>
+<section class="equipment-section reveal">
+  <div class="equipment-container">
+
+    <span class="equip-badge">Elite Gym Equipment</span>
+    <h2 class="equip-title">Our Premium Equipment</h2>
+    <p class="equip-subtitle">
+      Engineered for performance, durability, and elite training standards.
+    </p>
+
+    <div class="equipment-grid">
+
+      <!-- Dumbbells -->
+      <div class="equipment-card">
+        <img src="{{ url_for('static', filename='gym3.jpg') }}" alt="Dumbbells">
+        <div class="equip-overlay"></div>
+        <div class="equip-content">
+          <h4>Dumbbells Set</h4>
+          <span>2.5kg – 60kg • Rubber Coated</span>
+        </div>
+      </div>
+
+      <!-- Barbells -->
+      <div class="equipment-card">
+        <img src="{{ url_for('static', filename='barbell.jpg') }}" alt="Barbells">
+        <div class="equip-overlay"></div>
+        <div class="equip-content">
+          <h4>Olympic Barbells</h4>
+          <span>20kg • Competition Grade</span>
+        </div>
+      </div>
+
+      <!-- Machines (FIXED LINE) -->
+      <div class="equipment-card">
+        <img src="{{ url_for('static', filename= 'Strength Machine.jpg') }}" alt="Machines">
+        <div class="equip-overlay"></div>
+        <div class="equip-content">
+          <h4>Strength Machines</h4>
+          <span>Chest, Back, Legs & Isolation</span>
+        </div>
+      </div>
+
+      <!-- Cardio -->
+      <div class="equipment-card">
+        <img src="{{ url_for('static', filename='cardio zone.jpg') }}" alt="Cardio">
+        <div class="equip-overlay"></div>
+        <div class="equip-content">
+          <h4>Cardio Zone</h4>
+          <span>Treadmills • Cross Trainers • Bikes</span>
+        </div>
+      </div>
+
+      <!-- Functional -->
+      <div class="equipment-card">
+        <img src="{{ url_for('static', filename='function training.jpg') }}" alt="Functional Training">
+        <div class="equip-overlay"></div>
+        <div class="equip-content">
+          <h4>Functional Training</h4>
+          <span>Kettlebells • Ropes • TRX</span>
+        </div>
+      </div>
+
+      <!-- Accessories -->
+      <div class="equipment-card">
+        <img src="{{ url_for('static', filename='accessor.jpg') }}" alt="Accessories">
+        <div class="equip-overlay"></div>
+        <div class="equip-content">
+          <h4>Accessories</h4>
+          <span>Belts • Bands • Foam Rollers</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <style>
+    /* ================= LUXURY EQUIPMENT SECTION ================= */
+
+.equipment-section{
+  padding: 130px 20px;
+  background: linear-gradient(180deg, #0a0a0a 0%, #111 100%);
+  text-align: center;
+}
+
+.equip-badge{
+  display: inline-block;
+  padding: 7px 22px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff2d2d, #ff6a00);
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.equip-title{
+  font-size: 3rem;
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.equip-subtitle{
+  max-width: 650px;
+  margin: 0 auto 70px;
+  color: #aaa;
+  font-size: 1.05rem;
+}
+
+/* GRID */
+.equipment-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.equipment-card{
+  position: relative;
+  height: 380px;
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0,0,0,.8);
+  transform: translateY(40px);
+  opacity: 0;
+  transition: .6s ease;
+}
+
+.equipment-card.show{
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.equipment-card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+/* OVERLAY */
+.equip-overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,.85));
+}
+
+/* CONTENT */
+.equip-content{
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  text-align: left;
+}
+
+.equip-content h4{
+  font-size: 1.35rem;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.equip-content span{
+  font-size: .9rem;
+  color: #ccc;
+}
+
+/* HOVER EFFECT */
+.equipment-card:hover img{
+  transform: scale(1.08);
+}
+
+.equipment-card:hover{
+  box-shadow: 0 60px 130px rgba(255,45,45,.35);
+}
+
+/* RESPONSIVE */
+@media(max-width: 1000px){
+  .equipment-grid{
+    grid-template-columns: 1fr;
+  }
+  .equipment-card{
+    height: 320px;
+  }
+}
+
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".equipment-card");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if(entry.isIntersecting){
+        setTimeout(() => {
+          entry.target.classList.add("show");
+        }, i * 150);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  cards.forEach(card => observer.observe(card));
+});
+
+  </script>
+</section>
+<section class="gym-features-section reveal">
+  <div class="features-container">
+
+    <span class="section-badge">Elite Gym</span>
+    <h2 class="section-title">What We Offer</h2>
+    <p class="section-subtitle">
+      World-class facilities designed to help you train smarter, safer, and stronger.
+    </p>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <span class="feature-icon">🏋️‍♂️</span>
+        <h4>Advanced Strength Equipment</h4>
+        <p>Olympic barbells, power racks, and premium machines for serious training.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🔥</span>
+        <h4>Fat Loss & Conditioning Zone</h4>
+        <p>HIIT tools, battle ropes, sleds, and functional training setup.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🧘‍♂️</span>
+        <h4>Yoga & Mobility Area</h4>
+        <p>Dedicated space for flexibility, recovery, and mindfulness training.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">💪</span>
+        <h4>Personal Training</h4>
+        <p>Customized programs designed by certified professional coaches.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🥗</span>
+        <h4>Nutrition Guidance</h4>
+        <p>Diet planning, supplement advice, and lifestyle coaching.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="feature-icon">🚿</span>
+        <h4>Clean Changing Rooms</h4>
+        <p>Hygienic lockers, showers, and comfortable changing areas.</p>
+      </div>
+
+    </div>
+  </div>
+  <style>
+    /* ================= GYM FEATURES SECTION ================= */
+
+.gym-features-section{
+  padding: 120px 20px;
+  background: radial-gradient(circle at top, #1a1a1a, #0a0a0a);
+  text-align: center;
+}
+
+.section-badge{
+  display: inline-block;
+  padding: 6px 18px;
+  background: rgba(255,45,45,.15);
+  color: #ff2d2d;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-title{
+  font-size: 2.8rem;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.section-subtitle{
+  max-width: 600px;
+  margin: 0 auto 60px;
+  color: #aaa;
+  font-size: 1.05rem;
+}
+
+.features-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.feature-card{
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  padding: 32px 26px;
+  border-radius: 22px;
+  box-shadow: 0 25px 60px rgba(0,0,0,.6);
+  transition: .45s ease;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.feature-card.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-icon{
+  font-size: 2.4rem;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.feature-card h4{
+  color: #fff;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.feature-card p{
+  color: #bbb;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.feature-card:hover{
+  transform: translateY(-10px);
+  box-shadow: 0 40px 90px rgba(255,45,45,.25);
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+  .features-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+  </style>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const cards = document.querySelectorAll(".feature-card");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if(entry.isIntersecting){
+        setTimeout(() => {
+          entry.target.classList.add("show");
+        }, i * 120);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  cards.forEach(card => observer.observe(card));
+});
+
+  </script>
+
+
+{% endblock %}

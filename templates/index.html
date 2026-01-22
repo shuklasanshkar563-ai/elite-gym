@@ -1,0 +1,1307 @@
+{% extends "base.html" %}
+
+{% block title %}Elite Gym | Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <h1>Transform Your Body</h1>
+    <p>Train Hard. Stay Strong. Never Give Up.</p>
+    <div class="hero-btns">
+      <a href="/contact" class="btn">Join Now</a>
+      <a href="/programs" class="btn outline">View Programs</a>
+      
+    </div>
+    <section class="counter">
+  <div><h3 class="count" data-target="120">0</h3><p>Members</p></div>
+  <div><h3 class="count" data-target="3">0</h3><p>Trainers</p></div>
+  <div><h3 class="count" data-target="12">0</h3><p>Years</p></div>
+</section>
+    <style>
+      /* ================= WHY CHOOSE US ================= */
+.why-card {
+  background: rgba(17,17,17,0.7); /* semi-transparent */
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: center;
+}
+
+/* ================= TRAINERS ================= */
+.trainer-card {
+  background: rgba(252,249,249,0.85); /* semi-transparent white for contrast */
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: left;
+}
+
+/* ================= TRANSFORMATIONS ================= */
+.transformation-card {
+  background: rgba(17,17,17,0.6);
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ================= PRICING ================= */
+.pricing-card {
+  background: rgba(17,17,17,0.65);
+  flex: 1 1 250px;
+  border-radius: 15px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ================= TESTIMONIALS ================= */
+.testimonial-card {
+  background: rgba(17,17,17,0.6);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  font-style: italic;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ================= CTA ================= */
+.cta {
+  text-align: center;
+  margin: 60px 0;
+  background: rgba(224,6,0,0.7); /* semi-transparent red */
+  padding: 120px 10%;
+  border-radius: 30px;
+  box-shadow: 0 0 60px rgba(255,0,0,0.6);
+}
+
+/* ================= SECTIONS (Optional) ================= */
+.programs,
+.trainers-section,
+.testimonials,
+.transformations,
+.pricing {
+  background: rgba(0,0,0,0.6); /* semi-transparent black for sections */
+}
+/* HERO BUTTONS */
+.hero-btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+}
+
+/* Common button style */
+.hero-btns .btn {
+    padding: 10px 26px;
+    font-size: 0.9rem;
+    border-radius: 30px;
+    background: #ff2d2d;      /* 🔴 permanent red */
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 18px rgba(255,45,45,0.45);
+}
+
+/* Hover effect (optional but premium) */
+.hero-btns .btn:hover {
+    background: #e00000;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255,45,45,0.6);
+}
+
+/* Outline button ko bhi solid red bana do */
+.hero-btns .outline {
+    background: #ff2d2d;
+    color: #fff;
+    border: none;
+}
+
+section {
+    padding: 100px 8%;
+    position: relative;
+}
+
+section:not(:last-child) {
+    margin-bottom: 60px;
+}
+section h2 {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+section p {
+    text-align: center;
+    color: #999;
+    margin-bottom: 50px;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: rgba(15,16,15,0.6); /* semi-transparent black/gray */
+    border-radius: 18px;
+    padding: 40px 25px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border: 1px solid rgba(255,0,0,0.15);
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow sweep */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, rgba(255,0,0,0.25), transparent);
+    opacity: 0;
+    transition: 0.4s;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+    box-shadow: 0 30px 60px rgba(255,0,0,0.35);
+}
+.programs,
+.trainers,
+.testimonials {
+    background: radial-gradient(circle at top, #111, #000);
+}
+
+.transformations {
+    background: linear-gradient(180deg, #0c0c0c, #000);
+}
+
+.pricing {
+    background: radial-gradient(circle at center, #120000, #000);
+}
+.schedule p {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+.cta {
+    text-align: center;
+    background: linear-gradient(135deg, #e10600, #7a0000);
+    padding: 120px 10%;
+    border-radius: 30px;
+    box-shadow: 0 0 60px rgba(255,0,0,0.6);
+}
+
+.cta h2 {
+    font-size: 3.2rem;
+    margin-bottom: 30px;
+    color: #fff;
+}
+
+.cta .btn {
+    font-size: 1rem;
+    padding: 14px 40px;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.9s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (max-width: 768px) {
+    section {
+        padding: 70px 6%;
+    }
+
+    section h2 {
+        font-size: 2.2rem;
+    }
+}
+
+
+    </style>
+  </div>
+</section>
+
+<section class="why reveal">
+  <div class="container">
+    <h2 class="section-title">Why Choose Us</h2>
+    <p class="section-subtitle">We provide the best environment and guidance to reach your fitness goals.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon">💪</div>
+        <h3>Expert Trainers</h3>
+        <p>Certified professionals guiding you with proven methods.</p>
+        <div class="card-popup">
+          📩 For detailed guidance, please contact us. Our professional team will assist you personally.
+          <br><br>
+          <a href="/contact" class="popup-btn">Contact Now</a>
+          <p class="popup-note">
+  <div class="popup-secondary">
+  <span class="info-text">
+    👤 Learn more about our trainers, philosophy & gym culture
+  </span>
+
+  <a href="/about" class="about-btn">
+    About Us →
+  </a>
+</div>
+
+
+          <div class="popup-arrow"></div>
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="icon">🔥</div>
+        <h3>Modern Equipment</h3>
+        <p>State-of-the-art machines to maximize your workouts.</p>
+        <div class="card-popup">
+          📩 For detailed guidance, please contact us. Our professional team will assist you personally.
+          <br><br>
+          <a href="/contact" class="popup-btn">Contact Now</a>
+          <p class="popup-note">
+ <div class="popup-secondary">
+  <span class="info-text">
+    👤 Learn more about our trainers, philosophy & gym culture
+  </span>
+
+  <a href="/about" class="about-btn">
+    About Us →
+  </a>
+</div>
+
+
+          <div class="popup-arrow"></div>
+        </div>
+      </div>
+
+      <div class="why-card">
+        <div class="icon">🥗</div>
+        <h3>Diet Plans</h3>
+        <p>Customized nutrition plans for optimal results.</p>
+        <div class="card-popup">
+          📩 For detailed guidance, please contact us. Our professional team will assist you personally.
+          <br><br>
+          <a href="/contact" class="popup-btn">Contact Now</a>
+          <p class="popup-note">
+  <div class="popup-secondary">
+  <span class="info-text">
+    👤 Learn more about our trainers, philosophy & gym culture
+  </span>
+
+  <a href="/about" class="about-btn">
+    About Us →
+  </a>
+</div>
+
+
+          <div class="popup-arrow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card-popup">
+  📩 For detailed guidance, please contact us. Our professional team will assist you personally.
+  <br><br>
+
+  <a href="/contact" class="popup-btn">Contact Now</a>
+
+  <div class="popup-secondary">
+  <span class="info-text">
+    👤 Learn more about our trainers, philosophy & gym culture
+  </span>
+
+  <a href="/about" class="about-btn">
+    About Us →
+  </a>
+</div>
+
+
+  <div class="popup-arrow"></div>
+</div>
+
+</section>
+
+<style>
+ /* Secondary info section */
+.popup-secondary {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(0,0,0,0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Info text - bigger & clearer */
+.info-text {
+  font-size: 0.95rem;   /* increased */
+  color: #111;
+  opacity: 0.9;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* About button - RED */
+.about-btn {
+  padding: 8px 22px;          /* bigger button */
+  font-size: 0.95rem;         /* bigger text */
+  font-weight: 600;
+  border-radius: 22px;
+  background: #ff2d2d;        /* RED */
+  border: none;
+  color: #fff;
+  text-decoration: none;
+  display: inline-flex;       /* text perfectly center */
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 18px rgba(255,45,45,0.45);
+}
+
+/* Hover effect */
+.about-btn:hover {
+  background: #e00000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255,45,45,0.6);
+}
+
+/* Soft pulse animation */
+.about-btn {
+  animation: pulse-red 2.5s infinite;
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255,45,45,0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255,45,45,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255,45,45,0);
+  }
+}
+@media (max-width: 600px) {
+
+  .card-popup {
+    width: 90vw;              /* screen ke according */
+    max-width: 320px;
+    padding: 14px 16px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .popup-secondary {
+    gap: 8px;
+  }
+
+  .info-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .about-btn {
+    width: 100%;              /* full width button */
+    padding: 10px 0;
+    font-size: 1rem;
+    border-radius: 18px;
+  }
+
+  /* Reduce pulse effect on mobile */
+  .about-btn {
+    animation: none;
+  }
+}
+
+
+
+/* ================= CARD POPUP ================= */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 70px;            /* 👈 yahin se gap control hota hai */
+}
+@media (max-width: 768px) {
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;          /* mobile pe thoda kam gap */
+  }
+}
+
+.card-popup {
+  display: none; /* hidden by default */
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: rgb(253, 178, 14);
+  color: #0e0d0d;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  text-align: center;
+  width: 240px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Show popup with fade-in */
+.card-popup.show {
+  display: block;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Popup button */
+.popup-btn {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  background: #ff2d2d;
+  color: #fff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.popup-btn:hover {
+  background: #e00000;
+}
+
+/* Arrow pointer at bottom */
+.popup-arrow {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  background: rgb(253, 178, 14);
+  transform: translateX(-50%) rotate(45deg);
+  z-index: -1;
+}
+
+/* Make the card relative for absolute popup positioning */
+.why-card {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-5px);
+}
+</style>
+
+<script>
+// Select all why-cards
+const cards = document.querySelectorAll('.why-card');
+
+cards.forEach(card => {
+  const popup = card.querySelector('.card-popup');
+
+  card.addEventListener('click', (e) => {
+    e.stopPropagation(); // prevent immediate hide
+    // Hide all other popups
+    document.querySelectorAll('.card-popup').forEach(p => {
+      p.classList.remove('show');
+    });
+    // Show this popup
+    popup.classList.add('show');
+  });
+
+  // Hide popup when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!card.contains(e.target)) {
+      popup.classList.remove('show');
+    }
+  });
+});
+</script>
+
+
+
+
+<style>
+/* ================= WHY CHOOSE US ================= */
+.why {
+   background: rgba(15, 16, 15, 0); /* semi-transparent black/gray */
+  padding: 80px 20px;
+  text-align: center;
+  color: #fff;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 40px auto 0;
+}
+
+.why-card {
+  background: #111;
+  padding: 30px 20px;
+  border-radius: 15px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: center;
+}
+
+.why-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+.why-card .icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.why-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.why-card p {
+  font-size: 1rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+/* Scroll animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media(max-width: 768px){
+  .why-card {
+    padding: 25px 15px;
+  }
+}
+</style>
+
+<script>
+// Intersection Observer for scroll animation
+const revealsWhy = document.querySelectorAll('.why.reveal');
+
+revealsWhy.forEach(section => {
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  observer.observe(section);
+});
+</script>
+
+
+
+
+
+<div class="trainer-grid">
+
+  <!-- Trainer Card -->
+  <a href="/trainers" class="trainer-link">
+    <div class="trainer-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz1cFZ-ENS9OZb3KFH1sZD2ZsYmDRwKo6_d_a46EZqjg&s" alt="Alex" class="trainer-photo">
+      <div class="trainer-info">
+        <h3>Alex</h3>
+        <p class="role">Strength Coach</p>
+        <p class="bio">
+          Expert in weight training and muscle building, helping you achieve peak strength efficiently.
+        </p>
+      </div>
+    </div>
+  </a>
+
+  <a href="/trainers" class="trainer-link">
+    <div class="trainer-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbVvj7gM3pQsjJCZOYH0f8MXsA_XlBY1IhzBKCE5VNwA&s" alt="Riya" class="trainer-photo">
+      <div class="trainer-info">
+        <h3>Riya</h3>
+        <p class="role">Fitness Trainer</p>
+        <p class="bio">
+          Specializes in cardio, HIIT, and functional fitness to maximize fat burn and endurance.
+        </p>
+      </div>
+    </div>
+  </a>
+
+  <a href="/trainers" class="trainer-link">
+    <div class="trainer-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBlTr0iuIyOIvazC--EUaxqvK7Ik0ytC_5ak0N2ozVFA&s" alt="Rahul" class="trainer-photo">
+      <div class="trainer-info">
+        <h3>Rahul</h3>
+        <p class="role">Nutrition Expert</p>
+        <p class="bio">
+          Guides personalized nutrition plans to complement workouts and optimize results.
+        </p>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+  <script>
+  function goToAbout() {
+    window.location.href = "/about";
+  }
+</script>
+
+</section>
+
+<style>
+  .trainer-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* ================= TRAINERS SECTION ================= */
+.trainers-section {
+  padding: 80px 20px;
+   background: rgba(15, 16, 15, 0.126); /* semi-transparent black/gray */
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2.8rem;
+  color: #eae1e1;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #7f7e7e;
+  margin-bottom: 50px;
+}
+
+.trainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.trainer-card {
+  background: #fcf9f9;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  text-align: left;
+}
+
+.trainer-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.trainer-photo {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.trainer-info {
+  padding: 20px;
+}
+
+.trainer-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+  color: #222;
+}
+
+.role {
+  font-weight: 600;
+  color: #f05a28; /* highlight color */
+  margin-bottom: 10px;
+}
+
+.bio {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+  .trainer-photo {
+    height: 200px;
+  }
+}
+</style>
+
+
+
+<section class="transformations reveal">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Real Transformations</h2>
+      <p class="section-subtitle">
+        Real people. Real results. Proven transformations.
+      </p>
+    </div>
+
+    <div class="transformation-grid">
+
+      <div class="transformation-card">
+        <div class="image-wrapper">
+          <img src="data:image/png;base64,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" alt="Client Transformation 1">
+          <span class="badge">Before → After</span>
+        </div>
+      </div>
+
+      <div class="transformation-card">
+        <div class="image-wrapper">
+          <img src="data:image/jpeg;base64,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" alt="Client Transformation 2">
+          <span class="badge">Before → After</span>
+        </div>
+      </div>
+
+      <div class="transformation-card">
+        <div class="image-wrapper">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8ljuA69gSe5kngw0mvf51GJExlWNAw-nbow&s" alt="Client Transformation 3">
+          <span class="badge">Before → After</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+// Select all transformation cards
+const transformationCards = document.querySelectorAll('.transformation-card');
+
+// Add click/touch event
+transformationCards.forEach(card => {
+  card.addEventListener('click', () => {
+    // Redirect to programs page
+    window.location.href = "/programs";  // Flask route
+  });
+});
+</script>
+
+<style>
+/* Make cursor pointer to indicate clickable */
+.transformation-card {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.transformation-card:hover {
+  transform: scale(1.03);
+}
+</style>
+
+  <style>
+    /* ================= TRANSFORMATIONS ================= */
+
+.transformations {
+  padding: 90px 20px;
+  background: transparent; /* FULLY TRANSPARENT */
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+/* GRID */
+.transformation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+/* CARD */
+.transformation-card {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.02); /* glass effect */
+  backdrop-filter: blur(6px);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.transformation-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* IMAGE */
+.image-wrapper {
+  position: relative;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* BADGE */
+.badge {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+/* MOBILE OPTIMIZATION */
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+  </style>
+</section>
+
+
+<section class="pricing reveal">
+  <div class="container">
+
+    <span class="section-badge">Pricing</span>
+    <h2 class="section-title">Membership Plans</h2>
+    <p class="section-subtitle">
+      Choose a plan that fits your goals, schedule and lifestyle.
+    </p>
+
+    <div class="pricing-grid">
+
+      <!-- BASIC -->
+      <div class="pricing-card">
+        <h3>Basic</h3>
+        <div class="price">₹999 <span>/ month</span></div>
+
+        <ul class="plan-features">
+          <li>✔ Gym Access</li>
+          <li>✔ Cardio Equipment</li>
+          <li>✔ Locker Facility</li>
+          <li>✖ Personal Training</li>
+        </ul>
+
+        <a href="/trainers" class="pricing-btn">Get Started</a>
+      </div>
+
+      <!-- PRO (HIGHLIGHT) -->
+      <div class="pricing-card popular">
+        <span class="popular-badge">Most Popular</span>
+
+        <h3>Pro</h3>
+        <div class="price">₹1999 <span>/ month</span></div>
+
+        <ul class="plan-features">
+          <li>✔ Full Gym Access</li>
+          <li>✔ Cardio + Strength</li>
+          <li>✔ Diet Guidance</li>
+          <li>✔ Group Classes</li>
+        </ul>
+
+        <a href="/trainers" class="pricing-btn">Join Now</a>
+      </div>
+
+      <!-- ELITE -->
+      <div class="pricing-card">
+        <h3>Elite</h3>
+        <div class="price">₹2999 <span>/ month</span></div>
+
+        <ul class="plan-features">
+          <li>✔ Personal Trainer</li>
+          <li>✔ Custom Workout Plan</li>
+          <li>✔ Nutrition Support</li>
+          <li>✔ Priority Access</li>
+        </ul>
+
+        <a href="/trainers" class="pricing-btn">Become Elite</a>
+      </div>
+
+    </div>
+  </div>
+  <style>
+    /* ================= PRICING ================= */
+
+.pricing {
+  padding: 120px 20px;
+  background:
+    radial-gradient(circle at top, rgba(225,6,0,0.12), transparent 60%);
+  text-align: center;
+}
+
+.section-badge {
+  display: inline-block;
+  background: rgba(225,6,0,0.18);
+  color: #e10600;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #bbb;
+  margin-bottom: 60px;
+}
+
+/* GRID */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* CARD */
+.pricing-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  padding: 40px 30px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 35px 70px rgba(225,6,0,0.35);
+}
+
+/* POPULAR */
+.pricing-card.popular {
+  border-color: rgba(225,6,0,0.4);
+  transform: scale(1.05);
+}
+
+.popular-badge {
+  display: inline-block;
+  background: #e10600;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+/* PRICE */
+.price {
+  font-size: 2.4rem;
+  color: #e10600;
+  margin: 15px 0 25px;
+}
+
+.price span {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* FEATURES */
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.plan-features li {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+/* BUTTON */
+.pricing-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 30px;
+  background: #e10600;
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.pricing-btn:hover {
+  background: #ff1f1f;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-card.popular {
+    transform: none;
+  }
+}
+
+  </style>
+</section>
+
+
+
+
+
+<section class="cta reveal">
+  <div class="container">
+    <h2>Ready To Transform?</h2>
+    <a href="/contact" class="btn">Join Elite Gym Today</a>
+  </div>
+</section>
+
+<style>
+/* ================= GLOBAL ================= */
+body {
+   background: rgba(15,16,15,0.6); /* semi-transparent black/gray */
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 1.1rem;
+  color: #ccc;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* ================= TRANSFORMATIONS ================= */
+.transformation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.transformation-card {
+   background: rgba(15,16,15,0.6); /* semi-transparent black/gray */
+  border-radius: 15px;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.transformation-card img {
+  width: 100%;
+  display: block;
+  height: 200px;
+  object-fit: cover;
+}
+
+.transformation-card p {
+  padding: 15px;
+  font-weight: 500;
+}
+
+.transformation-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+/* ================= PRICING ================= */
+.pricing-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.pricing-card {
+  background: #111;
+  flex: 1 1 250px;
+  border-radius: 15px;
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.pricing-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.pricing-card p {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.pricing-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+/* ================= SCHEDULE ================= */
+.schedule {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.schedule p {
+  font-size: 1.1rem;
+  margin: 5px 0;
+  color: #ccc;
+}
+
+/* ================= TESTIMONIALS ================= */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.testimonial-card {
+  background: #111;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  font-style: italic;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+}
+
+/* ================= CTA ================= */
+.cta {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.cta h2 {
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  background: #f05a28;
+  color: #fff;
+  padding: 15px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+  background: #ff7a50;
+  transform: scale(1.05);
+}
+
+/* ================= SCROLL ANIMATION ================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.6s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media(max-width: 768px){
+  .transformation-card img, .trainer-photo {
+    height: 180px;
+  }
+}
+</style>
+
+<script>
+// Intersection Observer for scroll animation
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('active');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+reveals.forEach(section => observer.observe(section));
+</script>
+
+
+
+
+
+
+{% endblock %}

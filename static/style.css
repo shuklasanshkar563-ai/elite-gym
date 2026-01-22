@@ -1,0 +1,55 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#000;color:#fff}
+.navbar{position:sticky;top:0;background:#000;padding:15px;display:flex;justify-content:space-between}
+.logo{font-family:'Bebas Neue';font-size:28px}
+.logo span{color:#0f0}
+nav a{margin:0 10px;color:#fff;text-decoration:none}
+
+.hero{height:100vh;background:url('https://images.unsplash.com/photo-1517960413843-0aee8e2d471c') center/cover;display:flex;align-items:center;justify-content:center}
+.hero-content{text-align:center;animation:fade 2s}
+.hero h1{font-size:48px}
+.btn{padding:12px 30px;background:#0f0;color:#000;border-radius:30px;text-decoration:none}
+.btn:hover{transform:scale(1.1)}
+.outline{background:transparent;border:1px solid #0f0;color:#0f0}
+
+.why,.programs,.about,.contact{text-align:center;padding:60px 20px}
+.cards,.program-grid,.trainer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card,.program-card,.trainer{padding:30px;background:#111;border-radius:15px;transition:0.4s}
+.card:hover,.program-card:hover{transform:translateY(-10px)}
+
+.counter{display:flex;justify-content:center;gap:40px;padding:40px}
+.count{color:#0f0;font-size:40px}
+
+form input,textarea{width:100%;margin:10px 0;padding:12px;background:#111;border:none;color:#fff}
+.whatsapp{position:fixed;bottom:20px;right:20px;background:#0f0;padding:15px;border-radius:50%}
+
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+@media(max-width:768px){
+.hero h1{font-size:32px}
+}
+/* ================= CERT FEATURES ================= */
+.cert-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.cert-card {
+  display: flex;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.45);
+  transition: transform .4s ease, box-shadow .4s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.cert-card.show{
+  opacity: 1;
+  transform: translateY(0);
+}

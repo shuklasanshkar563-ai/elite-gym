@@ -1,0 +1,613 @@
+{% extends "base.html" %}
+{% block title %}About Us | Elite Gym{% endblock %}
+
+{% block content %}
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <div class="logo"></div>
+
+  <div class="nav-links">
+    <a href="/">Home</a>
+    <a href="/programs">Programs</a>
+    <a href="/trainers">Join Now</a>
+    <a href="/contact">Contact</a>
+    <a href="/about">About</a>
+  </div>
+
+  <!-- <div class="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div> -->
+</nav>
+
+<style>
+/* ================= NAVBAR STYLES ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  z-index: 1000; /* must be above chat box */
+}
+
+.navbar .logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.navbar .nav-links {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar .nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+  color: #ff2d2d;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* HAMBURGER ANIMATION */
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .navbar .nav-links {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    background: rgba(0,0,0,0.95);
+    flex-direction: column;
+    width: 200px;
+    padding: 20px;
+    display: none;
+  }
+
+  .navbar .nav-links.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+</style>
+
+<script>
+/* ================= NAVBAR TOGGLE ================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.querySelector(".hamburger");
+  const navMenu = document.querySelector(".nav-links");
+
+  menuBtn.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+    menuBtn.classList.toggle("open");
+  });
+});
+</script>
+
+
+
+<section id="alex">...</section>
+<section id="alex" class="trainer-detail reveal">
+  <div class="container trainer-detail-grid">
+
+    <div class="trainer-detail-image">
+      <img src="https://static.vecteezy.com/system/resources/previews/017/764/444/non_2x/minimalistic-black-and-white-logo-with-the-image-of-a-muscled-man-good-for-the-gym-vector.jpg" alt="Alex">
+    </div>
+
+    <div class="trainer-detail-content">
+      <h2>Alex</h2>
+      <span class="trainer-tag">Strength Coach</span>
+
+      <p>
+        Alex is a certified strength & conditioning coach with over
+        10+ years of experience in muscle building, power lifting
+        and functional strength training.
+      </p>
+
+      <ul class="trainer-points">
+        <li>✔ Muscle Hypertrophy Programs</li>
+        <li>✔ Strength & Power Training</li>
+        <li>✔ Injury Prevention Techniques</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="riya" class="trainer-detail reveal">
+  <div class="container trainer-detail-grid">
+
+    <div class="trainer-detail-image">
+      <img src="data:image/png;base64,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" alt="Riya">
+    </div>
+
+    <div class="trainer-detail-content">
+      <h2>Riya</h2>
+      <span class="trainer-tag">Fitness Trainer</span>
+
+      <p>
+        Riya specializes in fat loss, endurance training and HIIT.
+        She focuses on high-energy workouts that deliver fast,
+        sustainable results.
+      </p>
+
+      <ul class="trainer-points">
+        <li>✔ Fat Loss & Conditioning</li>
+        <li>✔ HIIT & Cardio Training</li>
+        <li>✔ Functional Fitness</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="rahul" class="trainer-detail reveal">
+  <div class="container trainer-detail-grid">
+
+    <div class="trainer-detail-image">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCuwtBj-N3hW8t8ftNCibQQYzRoiYG9-CLZbvkI-wN1w&s" alt="Rahul">
+    </div>
+
+    <div class="trainer-detail-content">
+      <h2>Rahul</h2>
+      <span class="trainer-tag">Nutrition Expert</span>
+
+      <p>
+        Rahul designs personalized nutrition plans based on body
+        goals, metabolism and lifestyle. His plans perfectly
+        complement workout routines.
+      </p>
+
+      <ul class="trainer-points">
+        <li>✔ Custom Diet Plans</li>
+        <li>✔ Weight Gain & Fat Loss</li>
+        <li>✔ Supplement Guidance</li>
+      </ul>
+    </div>
+
+  </div>
+  <style>
+    /* ================= TRAINER DETAILS ================= */
+
+.trainer-detail {
+  padding: 100px 20px;
+  background: transparent;
+}
+
+.trainer-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.trainer-detail-image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.trainer-detail-content h2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.trainer-tag {
+  display: inline-block;
+  background: #e10600;
+  color: #fff;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.trainer-detail-content p {
+  color: #ccc;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.trainer-points {
+  list-style: none;
+  padding: 0;
+}
+
+.trainer-points li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .trainer-detail-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+  </style>
+</section>
+
+<section class="pricing reveal">
+  <div class="container">
+
+    <span class="section-badge">Pricing</span>
+    <h2 class="section-title">Membership Plans</h2>
+    <p class="section-subtitle">
+      Choose a plan that fits your goals, schedule and lifestyle.
+    </p>
+
+    <div class="pricing-grid">
+
+      <!-- BASIC -->
+      <div class="pricing-card">
+        <h3>Basic</h3>
+        <div class="price">₹999 <span>/ month</span></div>
+
+        <ul class="plan-features">
+          <li>✔ Gym Access</li>
+          <li>✔ Cardio Equipment</li>
+          <li>✔ Locker Facility</li>
+          <li>✖ Personal Training</li>
+        </ul>
+
+        <a href="/contact" class="pricing-btn">Get Started</a>
+      </div>
+
+      <!-- PRO (HIGHLIGHT) -->
+      <div class="pricing-card popular">
+        <span class="popular-badge">Most Popular</span>
+
+        <h3>Pro</h3>
+        <div class="price">₹1999 <span>/ month</span></div>
+
+        <ul class="plan-features">
+          <li>✔ Full Gym Access</li>
+          <li>✔ Cardio + Strength</li>
+          <li>✔ Diet Guidance</li>
+          <li>✔ Group Classes</li>
+        </ul>
+
+        <a href="/contact" class="pricing-btn">Join Now</a>
+      </div>
+
+      <!-- ELITE -->
+      <div class="pricing-card">
+        <h3>Elite</h3>
+        <div class="price">₹2999 <span>/ month</span></div>
+
+        <ul class="plan-features">
+          <li>✔ Personal Trainer</li>
+          <li>✔ Custom Workout Plan</li>
+          <li>✔ Nutrition Support</li>
+          <li>✔ Priority Access</li>
+        </ul>
+
+        <a href="/contact" class="pricing-btn">Become Elite</a>
+      </div>
+
+    </div>
+  </div>
+  <style>
+    /* ================= PRICING ================= */
+
+.pricing {
+  padding: 120px 20px;
+  background:
+    radial-gradient(circle at top, rgba(28, 28, 28, 0), transparent 60%);
+  text-align: center;
+}
+
+.section-badge {
+  display: inline-block;
+  background: rgba(225,6,0,0.18);
+  color: #e10600;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #bbb;
+  margin-bottom: 60px;
+}
+
+/* GRID */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* CARD */
+.pricing-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  padding: 40px 30px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 35px 70px rgba(225,6,0,0.35);
+}
+
+/* POPULAR */
+.pricing-card.popular {
+  border-color: rgba(225,6,0,0.4);
+  transform: scale(1.05);
+}
+
+.popular-badge {
+  display: inline-block;
+  background: #e10600;
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+/* PRICE */
+.price {
+  font-size: 2.4rem;
+  color: #e10600;
+  margin: 15px 0 25px;
+}
+
+.price span {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* FEATURES */
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.plan-features li {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+/* BUTTON */
+.pricing-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 30px;
+  background: #e70707;
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.pricing-btn:hover {
+  background: #ff1f1f;
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-card.popular {
+    transform: none;
+  }
+}
+
+  </style>
+</section>
+
+
+<section class="about-story story-reveal">
+  <div class="container story-grid">
+
+    <!-- LEFT CONTENT -->
+    <div class="story-text">
+      <span class="story-badge">Our Journey</span>
+
+      <h2>Our Story</h2>
+
+      <p>
+        Elite Gym was founded with one powerful vision —
+        to create a space where fitness meets discipline,
+        science, and motivation.
+      </p>
+
+      <p>
+        We believe fitness is not a short-term goal, but
+        a lifelong commitment. Our certified trainers guide
+        members with sustainable programs and proven methods.
+      </p>
+    </div>
+
+    <!-- RIGHT CARD -->
+    <div class="story-card">
+      <h3>Why Elite Gym?</h3>
+
+      <ul>
+        <li><span>✔</span> Certified & Experienced Trainers</li>
+        <li><span>✔</span> Personal Training Support</li>
+        <li><span>✔</span> Customized Workout & Diet Plans</li>
+        <li><span>✔</span> Clean, Modern Infrastructure</li>
+      </ul>
+    </div>
+
+  </div>
+  <style>
+    /* ================= ABOUT STORY ================= */
+
+.about-story {
+  padding: 120px 20px;
+  background:
+    radial-gradient(circle at top, rgba(18, 18, 18, 0), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0));
+}
+
+/* GRID */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* LEFT TEXT */
+.story-text h2 {
+  font-size: 3rem;
+  margin-bottom: 22px;
+}
+
+.story-text p {
+  color: #ccc;
+  line-height: 1.9;
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+}
+
+/* BADGE */
+.story-badge {
+  display: inline-block;
+  background: rgba(225, 6, 0, 0.18);
+  color: #e10600;
+  padding: 7px 18px;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+/* CARD */
+.story-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  padding: 38px;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  transition: all 0.5s ease;
+}
+
+.story-card:hover {
+  transform: translateY(-14px);
+  box-shadow: 0 35px 70px rgba(242, 13, 5, 0.35);
+}
+
+.story-card h3 {
+  font-size: 1.6rem;
+  margin-bottom: 24px;
+}
+
+/* LIST */
+.story-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.story-card li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 1.05rem;
+}
+
+.story-card li span {
+  color: #ef8884;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* ================= REVEAL ================= */
+.story-reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.9s ease;
+}
+
+.story-reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .story-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .story-card {
+    margin-top: 35px;
+  }
+}
+
+  </style>
+  <script>
+const storyReveals = document.querySelectorAll('.story-reveal');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.2 });
+
+storyReveals.forEach(el => observer.observe(el));
+</script>
+
+</section>
+
+
+
+
+
+
+{% endblock %}
